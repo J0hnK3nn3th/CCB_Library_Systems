@@ -1,0 +1,299 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCB Library System - Admin Dashboard</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'header.css' %}">
+    <link rel="stylesheet" href="{% static 'sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'admin_dashboards.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    {% include 'stuctures/header.html' %}
+    
+    <!-- Sidebar -->
+    {% include 'stuctures/sidebar.html' %}
+    
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">
+                <i class="fas fa-tachometer-alt me-2"></i>
+                Dashboard Overview
+            </h1>
+            <p class="dashboard-subtitle">Welcome back! Here's what's happening at CCB Library today.</p>
+        </div>
+        
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <!-- Gentlemen Card -->
+            <div class="stat-card gentlemen">
+                <div class="stat-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-male"></i>
+                    </div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +5%
+                    </div>
+                </div>
+                <div class="stat-value">{{ gentlemen_count|default:"0" }}</div>
+                <div class="stat-label">Gentlemen</div>
+            </div>
+            
+            <!-- Ladies Card -->
+            <div class="stat-card ladies">
+                <div class="stat-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +8%
+                    </div>
+                </div>
+                <div class="stat-value">{{ ladies_count|default:"0" }}</div>
+                <div class="stat-label">Ladies</div>
+            </div>
+            
+            <!-- Total Members Card -->
+            <div class="stat-card total-members">
+                <div class="stat-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +12%
+                    </div>
+                </div>
+                <div class="stat-value">{{ total_members|default:"0" }}</div>
+                <div class="stat-label">Total Members</div>
+            </div>
+            
+            <!-- Active Students Card -->
+            <div class="stat-card active-students">
+                <div class="stat-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> +3%
+                    </div>
+                </div>
+                <div class="stat-value">{{ active_students|default:"0" }}</div>
+                <div class="stat-label">Active Students</div>
+            </div>
+        </div>
+        
+        <!-- Charts and Activity Section -->
+        <div class="charts-section">
+            <!-- Main Chart -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Library Activity Overview
+                    </h3>
+                    <p class="chart-subtitle">Daily check-ins and book transactions</p>
+                </div>
+                <div class="chart-placeholder" style="height: 300px; background: linear-gradient(45deg, #f8f9fa, #e9ecef); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #6c757d;">
+                    <div class="text-center">
+                        <i class="fas fa-chart-area fa-3x mb-3" style="color: #84B179;"></i>
+                        <p>Chart will be implemented here</p>
+                        <small>Integration with Chart.js or similar library</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">
+                        <i class="fas fa-clock me-2"></i>
+                        Recent Activity
+                    </h3>
+                    <p class="chart-subtitle">Latest library transactions</p>
+                </div>
+                <ul class="activity-list">
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Book Borrowed</div>
+                            <div class="activity-time">2 minutes ago</div>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">New Member Registered</div>
+                            <div class="activity-time">15 minutes ago</div>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-undo"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Book Returned</div>
+                            <div class="activity-time">1 hour ago</div>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Overdue Notice Sent</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">New Book Added</div>
+                            <div class="activity-time">3 hours ago</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Additional Statistics Row -->
+        <div class="row">
+            <div class="col-md-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h4 class="chart-title">
+                            <i class="fas fa-books me-2"></i>
+                            Book Statistics
+                        </h4>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <h3 class="text-primary">0</h3>
+                            <small class="text-muted">Total Books</small>
+                        </div>
+                        <div class="col-6">
+                            <h3 class="text-success">0</h3>
+                            <small class="text-muted">Available</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h4 class="chart-title">
+                            <i class="fas fa-users me-2"></i>
+                            Member Statistics
+                        </h4>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <h3 class="text-info">0</h3>
+                            <small class="text-muted">Total Members</small>
+                        </div>
+                        <div class="col-6">
+                            <h3 class="text-warning">0</h3>
+                            <small class="text-muted">Active Today</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h4 class="chart-title">
+                            <i class="fas fa-exchange-alt me-2"></i>
+                            Transaction Stats
+                        </h4>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <h3 class="text-success">0</h3>
+                            <small class="text-muted">Today</small>
+                        </div>
+                        <div class="col-6">
+                            <h3 class="text-primary">0</h3>
+                            <small class="text-muted">This Month</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Sidebar toggle functionality
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+        
+        // Mobile responsive sidebar
+        if (window.innerWidth <= 768) {
+            document.getElementById('sidebar').classList.add('collapsed');
+            document.getElementById('mainContent').classList.add('expanded');
+        }
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            
+            if (window.innerWidth <= 768) {
+                sidebar.classList.add('collapsed');
+                mainContent.classList.add('expanded');
+            } else {
+                sidebar.classList.remove('collapsed');
+                mainContent.classList.remove('expanded');
+            }
+        });
+        
+        // Add smooth animations to stat cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.stat-card, .chart-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
